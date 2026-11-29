@@ -32,13 +32,17 @@ class SecondVC: UIViewController {
         DispatchQueue.global().async {
             log("A: inside global().async")
             
-            self.queue.sync {
+            Thread.sleep(forTimeInterval: 3)
+         
+            self.queue.async {
                 log("B: queue.sync called from a background thread")
             }
             
             DispatchQueue.main.async {
                 log("C: back on main")
             }
+            
+            log("D: after the block")
         }
     }
 }

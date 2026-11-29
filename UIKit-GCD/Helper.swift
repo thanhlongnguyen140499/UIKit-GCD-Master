@@ -7,8 +7,40 @@
 
 import UIKit
 
-func log(_ msg: String) {
-    print("[\(Thread.isMainThread ? "Main" : "BG" )] \(msg)")
+nonisolated func log(_ msg: String) {
+    let thread = Thread.isMainThread ? "Main" : "T\(currentThreadNumber())"
+    let queue = String(cString: __dispatch_queue_get_label(nil))
+    print("[\(thread) | \(queue)] \(msg)")
+}
+
+nonisolated func currentThreadNumber() -> String {
+    // "<NSThread: 0x6000...>{number = 7, name = (null)}"
+    let text = Thread.current.description
+    guard let range = text.range(of: "number = ") else { return "?" }
+    return String(text[range.upperBound...].prefix(while: \.isNumber))
+}
+
+nonisolated func currentQoS() -> String {
+    switch DispatchQoS.QoSClass(rawValue: qos_class_self()) {
+    case .userInteractive?: return "userInteractive"
+    case .userInitiated?:   return "userInitiated"
+    case .default?:         return "default"
+    case .utility?:         return "utility"
+    case .background?:      return "background"
+    default:                return "unspecified"
+    }
+}
+
+nonisolated func measure(_ title: String, _ block: () -> Void) {
+    let start = CFAbsoluteTimeGetCurrent()
+    block()
+    log("\(title): \(String(format: "%.3f", CFAbsoluteTimeGetCurrent() - start))s")
+}
+
+/// Mutable box so @Sendable closures can share a result (protect it yourself!)
+nonisolated final class Box<T>: @unchecked Sendable {
+    var value: T
+    init(_ value: T) { self.value = value }
 }
 
 extension UIViewController {
