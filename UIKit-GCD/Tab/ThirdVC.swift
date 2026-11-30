@@ -3,7 +3,13 @@ import UIKit
 class ThirdVC: UITableViewController {
 
     private let lessons: [(title: String, make: () -> UIViewController)] = [
-        ("3. Serial vs Concurrent", { Lesson03_RaceVC_SerialVsConcurrent() })
+        ("3. Serial vs Concurrent", { Lesson03_RaceVC_SerialVsConcurrent() }),
+        (
+            "4. asyncAfter vs DispatchWorkItem (debounce and cancel)",
+            {
+                Lesson04_DebounceAndCancel()
+            }
+        ),
     ]
 
     override func viewDidLoad() {
