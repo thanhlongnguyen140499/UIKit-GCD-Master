@@ -10,6 +10,18 @@ class ThirdVC: UITableViewController {
                 Lesson04_DebounceAndCancel()
             }
         ),
+        (
+            "5. DispatchGroup",
+            {
+                Lesson05_DispatchGroup()
+            }
+        ),
+        (
+            "6. DashboardViewController",
+            {
+                DashboardViewController()
+            }
+        ),
     ]
 
     override func viewDidLoad() {

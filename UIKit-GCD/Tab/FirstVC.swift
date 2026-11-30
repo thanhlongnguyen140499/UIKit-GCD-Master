@@ -2,7 +2,7 @@ import UIKit
 import CoreImage.CIFilterBuiltins
 
 // For Example 3
-struct User: Decodable {
+struct User1: Decodable {
     let name: String
     let email: String
     let company: Company
@@ -126,7 +126,7 @@ class FirstVC: UIViewController {
             log("response arrived")   // prints [BG  ]
 
             var text = "Failed: \(error?.localizedDescription ?? "unknown error")"
-            if let data, let user = try? JSONDecoder().decode(User.self, from: data) {
+            if let data, let user = try? JSONDecoder().decode(User1.self, from: data) {
                 text = "\(user.name)\n\(user.email)\n\(user.company.name)"
             }
 
